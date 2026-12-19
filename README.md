@@ -20,9 +20,16 @@ git clone https://github.com/manuelgarciacr/opencode-config.git ~/Documentos/vsc
 mv ~/.opencode/* ~/Documentos/vscode/_OpenCode/config/.opencode/
 ```
 #### Recreate the link from ~/.opencode
+
 ```bash
 rm -r ~/.opencode
 ln -sfn ~/Documentos/vscode/_OpenCode/config/.opencode ~/.opencode
+```
+### Rotate password in .opencode/config/service.json
+
+```bash
+opencode service set password "$(openssl rand -hex 32)"
+opencode service restart
 ```
 ## ⚠️ VS Code Workspace Naming Convention
 

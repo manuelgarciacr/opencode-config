@@ -1,0 +1,23 @@
+---
+name: oauth2-build
+description: Build, test, and gotcha commands specific to ngx-oauth2-oidc
+---
+
+# oauth2-build
+
+## Build
+- Rebuild the library before Karma: `npx ng build ngx-oauth2-oidc`
+- Build schematics: `npm --prefix projects/ngx-oauth2-oidc run build`
+- Run schematic tests: `npm run test:schematics` (Jasmine, no Karma)
+
+## Test
+- `CHROME_BIN=/snap/bin/brave` is required for all Karma runs.
+- Run an affected spec:
+  `CHROME_BIN=/snap/bin/brave npx ng test ngx-oauth2-oidc --no-watch --no-progress --browsers=ChromeHeadless --include='src/path/to/file.spec.ts'`
+- License checks: `npm run test:license01`, `npm run test:license02`, `npm run test:license03` (they exit 0; inspect the output).
+- Every `.ts` file under `projects/*/src` or `projects/*/schematics` needs `Copyright` and `SPDX-License-Identifier: MIT` lines.
+
+## Gotchas
+- `sandbox:*` scripts are destructive; do not use them for verification.
+- The root depends on `file:dist/ngx-oauth2-oidc`; rebuild after API changes or a fresh checkout.
+- No lint, format, pre-commit, or CI is configured.

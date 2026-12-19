@@ -1,49 +1,44 @@
 ---
 name: refactor-angular
-description: Use when refactoring Angular/TypeScript code in the workspace. Reviews coherence and lexical issues in comments and JSDoc affected by the refactor, updates tests, and splits long code blocks following repo conventions.
+description: Use when refactoring Angular/TypeScript code in the workspace. Reviews comments/JSDoc affected by the refactor, updates tests, and splits long code blocks.
 ---
 
-# Refactor Angular (Workspace)
-
-## When to use
-- When refactoring Angular/TypeScript services, functions, models, or specs in workspace projects
-- When renaming/moving symbols or changing existing behavior in Angular context
+# Refactor Angular
 
 ## Workflow
 
 1. **Understand before changing**
-   - Read the full file and its usages (`grep`/references). Identify public API (`public-api.ts`, barrels) and related specs (`*.spec.ts`).
-   - Follow project AGENTS.md: license header, `;` rules, naming, JSDoc in `src/functions` helpers, named exports.
+   - Read the target file and its usages (grep/references).
+   - Identify the public API surface (`public-api.ts`, barrels) and related specs.
+   - Follow project `AGENTS.md` for style, naming, and license rules.
 
 2. **Refactor**
-   - Make the smallest coherent change; do not alter public API unless explicitly requested.
+   - Make the smallest coherent change; do not alter the public API unless explicitly requested.
    - Keep one responsibility per function/method.
+   - Propose diffs, not full files.
 
 3. **Comments and JSDoc (required for touched files)**
-   - Review every comment (including block/header comments) that mentions identifiers, parameters, defaults, errors, side effects, or refactored behavior.
-   - Fix semantic mismatches (comment no longer matches the code) and lexical/typo issues.
-   - Update JSDoc so description and `@param`/`returns` match the current signature and behavior (including `null`/`undefined`, validation, thrown errors, and defaults).
-   - Remove obsolete/redundant comments; do not add comments that restate the obvious.
+   - Review comments/JSDoc that mention identifiers, parameters, defaults, errors, or refactored behavior.
+   - Fix semantic mismatches and lexical/typo issues.
+   - Update `@param`/`@returns` to match the current signature (including `null`/`undefined`, validation, thrown errors, and defaults).
+   - Remove obsolete or redundant comments; do not add comments that restate the obvious.
 
 4. **Split long blocks**
-   - Extract long or mixed-responsibility blocks into clearly named functions/private methods (e.g., validation, normalization, mapping, result building).
-   - If a method has multiple phases, separate them; avoid deep nesting when extraction improves readability.
+   - Extract mixed-responsibility blocks into clearly named functions or private methods.
+   - Separate multi-phase logic; avoid deep nesting when extraction helps.
    - Do not introduce hidden side effects.
 
 5. **Tests**
    - Update specs affected by renamed symbols or behavior changes.
-   - Add or adjust regression cases for the refactor (happy path, defaults, `null`/`undefined`, errors, and no-mutation when applicable).
-   - Keep existing style (Jasmine/Karma; local helpers like `configOf`/casts only when the API is private).
+   - Add regression cases as needed: happy path, defaults, `null`/`undefined`, errors, and no-mutation.
+   - Keep the existing test style and helpers.
 
-6. **Verification**
-   - `npx ng build ngx-oauth2-oidc` (before Karma; specs resolve from `dist/`).
-   - `CHROME_BIN=/snap/bin/brave npx ng test ngx-oauth2-oidc --no-watch --no-progress --browsers=ChromeHeadless --include='**/<spec>.spec.ts'`
-   - `npx tsc -p projects/ngx-oauth2-oidc/tsconfig.spec.json --noEmit` when useful.
-   - Review `npm run test:license01`, `test:license02`, `test:license03` output (they print offenders but exit 0).
+6. **Verify**
+   - Run affected specs only (use the project build/test skill for commands).
+   - Run `tsc --noEmit` when useful.
 
 ## Checklist
 - [ ] No comment/JSDoc refers to old names or behavior.
 - [ ] Signature and JSDoc match.
 - [ ] Long mixed-responsibility blocks are split.
 - [ ] Tests cover refactored behavior and regressions.
-- [ ] License header and `;` rules are respected.
