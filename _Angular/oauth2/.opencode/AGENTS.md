@@ -16,7 +16,7 @@
 
 ## Code style
 - 4 spaces, double quotes, and semicolons.
-- Never write `;` immediately after `}`. No trailing semicolon at the end of a block or file.
+- End statements with `;`, but never write `;` immediately before or after `}`. No trailing semicolon at the end of a block or file.`
 - Use a one-line `if` only when there is no `else` and a single statement.
 - Start new `.ts` files with the license header followed by one blank line.
 - Use JSDoc with `@param`/`@returns` for parameter-heavy helpers.
